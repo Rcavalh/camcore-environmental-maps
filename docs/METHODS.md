@@ -12,9 +12,11 @@ The current production workflow is **article version 2.2 (HAND15 direct grids)**
 
 The frost season is fixed at 15 May-15 August. Three responses are modelled independently:
 
-1. `frost_any`: occurrence of at least one observed frost day in the season;
-2. `frost_days`: observed number of frost days in the season;
-3. `observed_season_tmin_c`: observed seasonal minimum air temperature (degrees Celsius).
+1. `frost_any`: at least one dated possible-frost entry in the INMET automatic-station portal during the season;
+2. `frost_days`: number of unique dates with such entries during the season;
+3. `observed_season_tmin_c`: measured seasonal minimum air temperature (degrees Celsius).
+
+The frost entries come from the automatic-station section of INMET's *Geadas Observadas* portal. We could not independently verify that they represent visual observations or establish the portal's event-identification criteria. Seasons without a listed entry were coded as zero by an operational assumption, not from an explicit daily no-frost report. Eligibility required at least 80% daily temperature-data completeness, which does not establish completeness of frost reporting. Thus, the occurrence and count endpoints describe the available INMET portal records, not independently confirmed frost events.
 
 ## Predictor contract
 
@@ -46,7 +48,7 @@ Before the final fit, an Extra Trees classifier ranks candidate predictors. All 
 
 ## Spatial products and scenarios
 
-The fitted models are applied tile by tile to every valid ANADEM cell. The complete-period products are mean annual frost probability, mean expected frost days, mean seasonal minimum temperature and the P25 of annual seasonal-minimum-temperature predictions. ENSO products retain the fitted model and static terrain but aggregate annual predictions within El Nino, La Nina and neutral year groups.
+The fitted models are applied tile by tile to every valid ANADEM cell. The complete-period products are mean annual frost probability, mean expected frost days, mean seasonal minimum temperature and lower-tail summaries of annual seasonal-minimum-temperature predictions. The P05 product is a descriptive cold-tail indicator, not a frost-occurrence threshold. ENSO products retain the fitted model and static terrain but aggregate annual predictions within El Nino, La Nina and neutral year groups.
 
 ## ANADEM provenance
 

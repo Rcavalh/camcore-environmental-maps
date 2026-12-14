@@ -39,11 +39,11 @@ The station-based Random Forest workflow models three complementary endpoints:
 
 1. frost-occurrence probability;
 2. expected frost days per eligible season;
-3. seasonal minimum temperature, including P25 cold-tail summaries.
+3. seasonal minimum temperature, including P25 cold-tail summaries. The P05 map is a descriptive lower-tail indicator of annual predicted seasonal minimum temperatures, not a frost threshold.
 
 The final HAND15 model uses 115 ordered predictors and a 15 km downstream HAND flow-path support radius. Annual ERA5-Land and MODIS grids are aligned directly to the ANADEM terrain grid; station-based inverse-distance interpolation and post-prediction spatial smoothing are not used. Fine-scale spatial variation therefore comes from ANADEM terrain and HAND, while ERA5-Land and MODIS retain their regional information content.
 
-The canonical production matrix is [`data/model_matrix/RF_MODEL_INPUT_HAND15_V2_2001_2026.csv`](data/model_matrix/RF_MODEL_INPUT_HAND15_V2_2001_2026.csv). It contains 2,693 eligible station-seasons, 219 stations, three observed responses and exactly the 115 ordered predictors used by the final Random Forest. The accompanying raw matrix preserves pre-imputation missingness for leakage-free grouped validation. Company damage observations are excluded.
+The canonical production matrix is [`data/model_matrix/RF_MODEL_INPUT_HAND15_V2_2001_2026.csv`](data/model_matrix/RF_MODEL_INPUT_HAND15_V2_2001_2026.csv). It contains 2,693 eligible station-seasons, 219 stations, three response variables and exactly the 115 ordered predictors used by the final Random Forest. The frost-occurrence and frost-day responses use dated possible-frost entries from the automatic-station section of INMET's *Geadas Observadas* portal; seasonal minimum air temperature comes from station temperature measurements. Portal entries are not treated as independently verified visual frost observations. Seasons without a listed entry were coded as zero by an operational assumption, not from an explicit daily no-frost report; the temperature-data completeness criterion does not establish completeness of frost reporting. The accompanying raw matrix preserves pre-imputation missingness for leakage-free grouped validation. Company damage observations are excluded.
 
 ## Reproducibility
 

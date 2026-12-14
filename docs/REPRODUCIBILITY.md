@@ -7,7 +7,7 @@ Use the **v2.2 HAND15 direct-grid** contract for the published frost maps. Older
 Key invariants are:
 
 - climate mapping period: 2000-2026;
-- observed response period: 2001-2026;
+- station-response period: 2001-2026;
 - frost-season window: 15 May-15 August;
 - 115 ordered predictors;
 - HAND downstream flow-path support: 15 km;

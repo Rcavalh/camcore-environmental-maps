@@ -9,12 +9,12 @@ article-v2.2 mapping workflow.
 - 2,693 eligible station-season records from 219 INMET stations;
 - observed response years 2001–2026 within the 2000–2026 climate-mapping
   period;
-- four identifiers, three observed responses and 115 ordered predictors;
+- four identifiers, three response variables and 115 ordered predictors;
 - 19 spatial/terrain/HAND/time, 64 ERA5-Land and 32 MODIS predictors;
 - HAND calculated with a maximum 15,000-m downstream flow-path search.
 
 The response columns are `frost_any`, `frost_days` and
-`observed_season_tmin_c`. Company-damage observations are not included.
+`observed_season_tmin_c`. The first two are based on dated possible-frost entries in the automatic-station section of INMET's *Geadas Observadas* portal; the temperature endpoint uses station temperature measurements. Portal entries are not independently verified visual frost observations, and seasons without entries were coded as zero by an operational assumption. Company-damage observations are not included.
 
 ## Canonical and raw matrices
 
