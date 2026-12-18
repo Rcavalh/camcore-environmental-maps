@@ -1,0 +1,19 @@
+/* Shared by the public collection entry and its protected counterpart. */
+.results-entry { display:grid; place-items:center; padding:clamp(2rem,8vw,7rem) 1.25rem; }
+.results-card { width:min(100%,35rem); padding:clamp(1.5rem,5vw,3rem); border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:var(--shadow); }
+.results-card h1 { margin:0 0 1rem; font:500 clamp(1.9rem,5vw,2.75rem)/1.12 Georgia,serif; }
+.results-heading { display:flex; align-items:center; gap:.65em; }
+.results-heading img { flex:none; width:1.18em; height:1.18em; }
+.results-card p { margin:0 0 1rem; color:var(--muted); line-height:1.55; }
+.results-form { display:grid; gap:.65rem; margin-top:1.25rem; }
+.results-form input { border:1px solid var(--line); border-radius:8px; padding:.8rem; min-width:0; background:var(--surface); color:var(--ink); font:inherit; }
+.results-action { display:inline-flex; justify-content:center; align-items:center; align-self:start; border:1px solid var(--line); border-radius:8px; padding:.7rem .95rem; background:var(--accent-soft); color:var(--ink); font:inherit; font-weight:650; text-decoration:none; cursor:pointer; }
+.results-action:hover,.results-action:focus-visible { border-color:var(--accent); }
+.results-card .results-error { color:#ffc796; }
+.results-workspace { display:flex; flex-direction:column; min-height:100dvh; }
+.results-toolbar { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:.75rem; min-height:2.5rem; padding:.3rem clamp(.6rem,3vw,2rem); border-bottom:1px solid var(--line); font-size:.82rem; }
+.results-menu summary { cursor:pointer; padding:.2rem .3rem; }
+.results-menu nav { position:absolute; right:clamp(.6rem,3vw,2rem); top:100%; display:grid; gap:.2rem; min-width:8rem; margin-top:.25rem; padding:.3rem; border:1px solid var(--line); border-radius:8px; background:var(--surface); box-shadow:var(--shadow); }
+.results-menu nav a, .results-menu nav button { display:block; width:100%; padding:.42rem .55rem; border:0; border-radius:5px; background:transparent; color:var(--ink); font:inherit; text-align:left; text-decoration:none; cursor:pointer; }
+.results-menu nav :is(a,button):is(:hover,:focus-visible) { background:var(--accent-soft); }
+.results-frame { display:block; width:100%; flex:1; min-height:76dvh; border:0; background:white; }

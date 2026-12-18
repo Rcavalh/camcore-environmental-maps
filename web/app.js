@@ -76,6 +76,8 @@ Object.assign(translations.pt,{
   frost_citation_error:'Selecione e copie a citação acima'
 });
 
+Object.assign(translations.en,{nav_results:'Results',results_access:'Restricted access',results_type:'Genetic performance',results_collection_text:'Compare model predictions by species, provenance and environmental cluster.'});
+Object.assign(translations.pt,{nav_results:'Resultados',results_access:'Acesso restrito',results_type:'Desempenho genético',results_collection_text:'Compare predições por espécie, procedência e cluster ambiental.'});
 Object.assign(translations.en,{heat_type:'Thermal climatology',heat_collection:'Heat Maps',heat_collection_text:'Monthly P95 maximum-temperature maps for 2000–2025.',provenance_type:'Genetic resources',provenance_collection:'Camcore Tested Provenances',provenance_collection_text:'Species catalogues and mapped origins represented in Camcore provenance testing.'});
 Object.assign(translations.pt,{heat_type:'Climatologia térmica',heat_collection:'Mapas de Calor',heat_collection_text:'Mapas mensais do percentil 95 da temperatura máxima para 2000–2025.',provenance_type:'Recursos genéticos',provenance_collection:'Procedências Testadas pela Camcore',provenance_collection_text:'Catálogos de espécies e origens geográficas representadas nos testes de procedências da Camcore.'});
 
