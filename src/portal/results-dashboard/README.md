@@ -1,20 +1,25 @@
 # C12 results dashboard
 
-The interface supports the official C2-Tipo-Hou M1 total, genetic, adjusted DBH3
-and BLUP views. Species and hybrids show the species-by-environment BLUP.
-Genetic sources can display the combined or within-species BLUP. The default
-red–yellow–green palette persists across model changes. The BLUP scale is
-centred at zero.
+The second collection on GitHub Pages opens the compact encrypted dashboard.
+It supports the complete C12 heatmap, trial-point map, CSV downloads and
+C2-Tipo-Hou M1 total, genetic, adjusted DBH3 and BLUP views. The default
+red–yellow–green palette persists across model changes. Continuous regional
+and global example surfaces are included for E. dunnii, E. grandis and
+E. urophylla.
 
-The interface scripts depend on a private C12 snapshot containing the dashboard
-HTML, frozen predictions, covariance-derived uncertainty, experimental-support
-metadata and spatial assets. Deploy the matching snapshot as a unit.
+The browser derives a key using PBKDF2-HMAC-SHA256 and decrypts with AES-256-GCM.
+Decoded assets and the key remain in memory during the session. GitHub holds
+encrypted assets and public key-derivation parameters. A downloadable encrypted
+payload permits offline passphrase guessing. Use a strong passphrase when rotating
+the package or adding confidential results.
 
-Run the Node entry point src/portal/protected_results.mjs behind an HTTPS reverse
-proxy. Set the private snapshot directory in CAMCORE_RESULTS_DIR and the salted
-verifier in CAMCORE_RESULTS_PASSWORD_HASH on the protected host. The local
-preview mode is intended for loopback testing. When HTTPS access is available,
-add the service URL to web/results.html.
+To rebuild, run src/portal/package_results_vault.py with Python and cryptography.
+Pass the verified private snapshot path, a new output directory, and
+--template web/trial-network. The tool prompts for the password. Verify the
+package before promoting the output to web/trial-network. Never stage the
+original snapshot, a local test package or the passphrase.
 
-GitHub Pages publishes the collection entry from web/. Keep the snapshot and
-authentication material on the protected host.
+A separate local or HTTPS host can run the complete snapshot with
+src/portal/protected_results.mjs. Configure CAMCORE_RESULTS_DIR and the salted
+verifier CAMCORE_RESULTS_PASSWORD_HASH on that host. Use preview mode for
+loopback testing.

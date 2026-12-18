@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Eucalyptus Global Trial Network</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../results.css">
+  <script defer src="unlock.js"></script>
+  <style>
+    [hidden]{display:none!important}
+    .dashboard-frame{width:100%;height:calc(100dvh - 3rem);border:0}
+    .dashboard-nav{display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem}
+  </style>
+</head>
+<body>
+  <main class="results-entry" id="login">
+    <section class="results-card">
+      <h1 class="results-heading"><img src="../assets/images/eucalyptus-tree.svg" alt=""><span><i>Eucalyptus</i> Global Trial Network</span></h1>
+      <form class="results-form" id="unlockForm">
+        <label for="passphrase">Collection passphrase</label>
+        <input id="passphrase" type="password" autocomplete="current-password" required>
+        <button class="results-action" type="submit">Open dashboard</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+      <p><a href="../index.html#collections">Back to collections</a></p>
+    </section>
+  </main>
+  <main id="workspace" hidden>
+    <nav class="dashboard-nav">
+      <a href="../index.html#collections">Collections</a>
+      <button id="lock" class="results-action" type="button">Lock dashboard</button>
+    </nav>
+    <iframe id="dashboard" class="dashboard-frame" title="Eucalyptus Global Trial Network dashboard"></iframe>
+  </main>
+</body>
+</html>
