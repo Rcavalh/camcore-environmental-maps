@@ -61,7 +61,9 @@ async function unpack(event, url) {
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(name)));
   const id = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
   if (!data.files.has(id)) return new Response('Asset unavailable.', {status: 404});
-  const response = await fetch(new URL('payload/' + data.version + '/' + id + '.bin', base));
+  const revision = data.revisions?.[id];
+  const asset = id + (revision ? '-' + revision : '');
+  const response = await fetch(new URL('payload/' + data.version + '/' + asset + '.bin', base));
   if (!response.ok) return new Response('Encrypted asset unavailable.', {status: 502});
   const bytes = new Uint8Array(await response.arrayBuffer());
   for (const key of candidates) {

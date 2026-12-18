@@ -4,7 +4,7 @@ const form = document.getElementById('unlockForm');
 const field = document.getElementById('passphrase');
 const status = document.getElementById('status');
 const dashboard = document.getElementById('dashboard');
-const workerURL = new URL('vault-worker.js', location.href).href;
+const workerURL = new URL('vault-worker.js?release=c12-legend-2', location.href).href;
 let openKey = null;
 
 function showLocked() {

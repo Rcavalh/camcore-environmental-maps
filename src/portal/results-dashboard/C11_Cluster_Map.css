@@ -1,0 +1,39 @@
+/* Match the climatological cluster dashboard's Leaflet map presentation. */
+.model-selector{position:sticky;top:-13px;z-index:8;background:#fff;margin:-13px -13px 8px;padding:12px 13px;border-bottom:1px solid #d5e2e2}
+.model-selector label{margin:0 0 5px}
+.surface-version{position:absolute;top:9px;left:58px;z-index:600;max-width:calc(100% - 210px);padding:6px 9px;border:1px solid #ccdadd;border-radius:6px;background:#fffffff2;color:#234b54;font-size:11px;box-shadow:0 1px 4px #1d3c4820}
+.surface-version[hidden]{display:none}
+.surface-key{border-top:1px solid #d5e2e2;margin-top:6px;padding-top:6px;font-size:10px}
+.surface-key b{font-size:10px;display:block}
+.heatmap-color-control{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.heatmap-color-control label{margin:0;font-size:11px;font-weight:600}
+.heatmap-color-control select{font-size:12px;padding:5px 7px}
+.leaflet-tooltip.c11-cluster-tooltip{background:white;border:0;border-radius:4px;font-size:10px;font-weight:bold;padding:1px 4px;color:#333;box-shadow:0 1px 4px #1d3c4838}
+.c11-literature-marker{background:none;border:0}
+.c11-literature-marker span{display:block;width:11px;height:11px;border:1px solid #16363e;transform:rotate(45deg);box-shadow:0 0 0 .7px white;background:var(--cluster-color)}
+.mapcard #mapstage{height:560px!important;min-height:360px}
+#map{background:#edf3f6}
+#mapLegend{width:auto;max-width:270px;max-height:260px;overflow:auto;background:#fffffff2;padding:10px 12px;border-radius:8px;box-shadow:0 1px 10px #1d3c4820;font:11px/1.8 'Segoe UI',Arial}
+#mapLegend>b{display:block;margin-bottom:3px;font-size:12px}
+#mapLegend button{display:inline-flex;align-items:center;width:auto;text-align:left;font-size:11px;padding:1px 3px;border:0;margin:0;background:transparent}
+#mapLegend button:hover{background:#eaf4f4}
+#mapLegend .swatch{width:12px;height:12px;border:1px solid #263f48;border-radius:50%;margin-right:4px}
+#mapLegend button small{display:none}
+#mapLegend .map-source-key{display:block;font-size:11px;line-height:1.6;margin-top:5px;color:#526b76}
+.mapoptions{right:8px}
+.mapoptions .map-label-option{display:flex;align-items:center;gap:6px;font-weight:400}
+.map-label-option input{width:auto}
+.mapcard #mapstage:fullscreen,.mapcard #mapstage.fullscreen{height:100dvh!important}
+@media(max-width:600px){.mapcard #mapstage{height:470px!important;min-height:360px}#mapLegend{max-width:205px;max-height:225px}.mapheading{height:auto;min-height:40px;flex-wrap:wrap;gap:4px}#mapCount{font-size:10px}}
+#mapLegend details{margin:0}
+#mapLegend summary{font-size:11px}
+#mapLegend .cluster-legend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:5px}
+#mapLegend .cluster-legend-grid button{width:100%;white-space:nowrap;padding:2px 3px}
+#mapLegend .cluster-count{margin-left:auto;padding-left:4px;font-variant-numeric:tabular-nums;color:#48616a}
+#mapLegend button[aria-pressed=true]{background:#e3f0ee;outline:1px solid #427d77}
+#mapLegend .point-color-key{margin-bottom:6px}
+#mapLegend .point-color-key b,#mapLegend .point-color-key small{display:block}
+#mapLegend .point-color-key .gradient{margin-top:4px}
+.c11-cluster-tooltip span{display:inline-block;border-left:3px solid;padding-left:3px}
+.cluster-header-swatch{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:baseline}
+.cluster-color-note{font-size:11px;color:#4c6570;margin:0 0 6px 3px}
